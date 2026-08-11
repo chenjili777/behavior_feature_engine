@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>自动化行为埋点特征生成逻辑图</title>
+    <style>
+      :root {
+        --ink: #14213d;
+        --muted: #596579;
+        --line: #d6dce7;
+        --panel: #ffffff;
+        --soft: #f4f7fb;
+        --teal: #0f9f8f;
+        --blue: #3a70d8;
+        --orange: #e58a2f;
+        --red: #c84e4e;
+        --green-soft: #e7f6f2;
+        --blue-soft: #eaf1ff;
+        --orange-soft: #fff0df;
+        --red-soft: #fff0f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #dfe4ec;
+        font-family:
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+      }
+
+      .slide {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          linear-gradient(90deg, rgba(20, 33, 61, 0.035) 1px, transparent 1px),
+          linear-gradient(0deg, rgba(20, 33, 61, 0.035) 1px, transparent 1px),
+          #f7f9fc;
+        background-size: 48px 48px;
+      }
+
+      .slide::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(247, 249, 252, 0.92)),
+          radial-gradient(circle at 84% 14%, rgba(15, 159, 143, 0.08), transparent 280px);
+        pointer-events: none;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+        padding: 52px 72px 54px;
+      }
+
+      .header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: start;
+        margin-bottom: 26px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        color: var(--teal);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0;
+        margin-bottom: 18px;
+      }
+
+      .eyebrow .rule {
+        width: 78px;
+        height: 4px;
+        background: var(--teal);
+        border-radius: 999px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 1180px;
+        font-size: 66px;
+        line-height: 1.08;
+        letter-spacing: 0;
+        font-weight: 760;
+      }
+
+      .subtitle {
+        margin-top: 18px;
+        max-width: 1040px;
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1.45;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, 152px);
+        gap: 14px;
+        margin-top: 6px;
+      }
+
+      .metric {
+        min-height: 108px;
+        padding: 18px 18px 14px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 44px rgba(29, 44, 72, 0.08);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 36px;
+        line-height: 1;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.35;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 440px 1fr 416px;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 54px rgba(29, 44, 72, 0.08);
+      }
+
+      .section {
+        padding: 26px 28px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-size: 26px;
+        line-height: 1.25;
+        font-weight: 760;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      .dot.teal {
+        background: var(--teal);
+      }
+
+      .dot.orange {
+        background: var(--orange);
+      }
+
+      .text {
+        color: var(--muted);
+        font-size: 20px;
+        line-height: 1.45;
+      }
+
+      .event-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .event-box {
+        padding: 20px 20px 18px;
+        border: 1px solid var(--line);
+        background: var(--soft);
+      }
+
+      .event-box.normal {
+        background: var(--blue-soft);
+        border-color: rgba(58, 112, 216, 0.22);
+      }
+
+      .event-box.special {
+        background: var(--orange-soft);
+        border-color: rgba(229, 138, 47, 0.24);
+      }
+
+      .event-box h3 {
+        margin: 0 0 12px;
+        font-size: 24px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        padding: 7px 10px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(20, 33, 61, 0.08);
+        font-size: 17px;
+        line-height: 1.15;
+        color: #33415c;
+      }
+
+      .semantic {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .semantic div {
+        padding: 10px 12px;
+        background: #fff;
+        border-left: 4px solid var(--teal);
+        color: #33415c;
+        font-size: 17px;
+        line-height: 1.25;
+      }
+
+      .pipeline-panel {
+        padding: 28px 30px 26px;
+      }
+
+      .pipeline-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 22px;
+      }
+
+      .pipeline-head h2 {
+        margin: 0;
+        font-size: 34px;
+        line-height: 1.2;
+      }
+
+      .pipeline-head p {
+        margin: 0;
+        width: 330px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.35;
+      }
+
+      .flow {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin: 28px 0 24px;
+      }
+
+      .flow::before {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 54px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--teal), var(--blue), var(--orange));
+      }
+
+      .step {
+        position: relative;
+        min-height: 168px;
+        padding: 20px 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .step-num {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 28px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 50%;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .step h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .combo {
+        display: grid;
+        grid-template-columns: 1.2fr 0.95fr;
+        gap: 20px;
+        margin-top: 8px;
+      }
+
+      .formula {
+        padding: 22px 24px;
+        background: #15213a;
+        color: #fff;
+      }
+
+      .formula .label {
+        color: #9fe7df;
+        font-size: 19px;
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+
+      .formula .code {
+        font-size: 32px;
+        line-height: 1.25;
+        font-weight: 760;
+        letter-spacing: 0;
+      }
+
+      .formula .small {
+        margin-top: 15px;
+        color: #d7e0f2;
+        font-size: 18px;
+        line-height: 1.4;
+      }
+
+      .examples {
+        display: grid;
+        gap: 11px;
+      }
+
+      .example {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 16px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+      }
+
+      .example strong {
+        font-size: 19px;
+      }
+
+      .example span {
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .pill {
+        padding: 7px 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--red);
+        background: var(--red-soft);
+        border: 1px solid rgba(200, 78, 78, 0.2);
+      }
+
+      .right-panel {
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      .tech-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .tech {
+        padding: 13px 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .tech h3 {
+        margin: 0 0 7px;
+        font-size: 19px;
+      }
+
+      .tech p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.3;
+      }
+
+      .output {
+        margin-top: 14px;
+        padding: 15px 16px;
+        background: var(--green-soft);
+        border: 1px solid rgba(15, 159, 143, 0.22);
+      }
+
+      .output h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+
+      .output-row {
+        display: grid;
+        grid-template-columns: 104px 1fr;
+        gap: 10px;
+        padding: 6px 0;
+        border-top: 1px solid rgba(15, 159, 143, 0.18);
+        color: #244a4a;
+        font-size: 15px;
+        line-height: 1.25;
+      }
+
+      .output-row:first-of-type {
+        border-top: none;
+      }
+
+      .output-row b {
+        color: var(--teal);
+      }
+
+      .footer {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        bottom: 28px;
+        display: none;
+        justify-content: space-between;
+        color: #7a8496;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="slide">
+      <section class="content">
+        <header class="header">
+          <div>
+            <div class="eyebrow"><span class="rule"></span> 自动化行为埋点特征生成模块</div>
+            <h1>把连续事件流变成可解释、可复现、<br />可调度的模型特征</h1>
+            <div class="subtitle">
+              用统一事件模型承接常规行为与特殊行为，再通过模板、时间窗口和组合逻辑连续生成特征。
+            </div>
+          </div>
+          <div class="summary">
+            <div class="metric"><strong>5 类</strong><span>特殊行为语义信号</span></div>
+            <div class="metric"><strong>8 个</strong><span>默认组合行为模板</span></div>
+            <div class="metric"><strong>360 个</strong><span>日级与小时级默认字段</span></div>
+          </div>
+        </header>
+
+        <section class="main-grid">
+          <aside class="panel section">
+            <div class="section-title"><span class="dot blue"></span>统一事件模型</div>
+            <div class="event-stack">
+              <div class="event-box normal">
+                <h3>常规用户行为</h3>
+                <div class="tags">
+                  <span class="tag">曝光</span><span class="tag">点击</span><span class="tag">搜索</span>
+                  <span class="tag">提交</span><span class="tag">借款申请</span><span class="tag">支付成功</span>
+                </div>
+              </div>
+              <div class="event-box special">
+                <h3>特殊行为信号</h3>
+                <div class="tags">
+                  <span class="tag">截图</span><span class="tag">切后台</span><span class="tag">页面后退</span>
+                  <span class="tag">退 APP</span><span class="tag">深滑动</span><span class="tag">长停留</span>
+                  <span class="tag">未操作</span><span class="tag">疑似卸载</span>
+                </div>
+              </div>
+            </div>
+            <div class="semantic">
+              <div>意图：保存、咨询、对比</div>
+              <div>摩擦：失败、后退、中断</div>
+              <div>沉浸：深滑动、长停留</div>
+              <div>流失：退出、清后台、卸载</div>
+            </div>
+          </aside>
+
+          <section class="panel pipeline-panel">
+            <div class="pipeline-head">
+              <h2>连续自动化链路</h2>
+              <p>调度器只需要传入日期或小时；同一套配置可用于回放、训练和批量评分。</p>
+            </div>
+            <div class="flow">
+              <div class="step">
+                <div class="step-num">1</div>
+                <h3>事件注册</h3>
+                <p>维护别名、行为类型、语义组和来源表映射。</p>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <h3>模板编译</h3>
+                <p>按 count、recency、rate、distinct 等批量展开。</p>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <h3>窗口聚合</h3>
+                <p>所有特征严格落在 feature_time 之前。</p>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <h3>组合解释</h3>
+                <p>识别 A 后 N 秒发生 B 或未发生 B。</p>
+              </div>
+              <div class="step">
+                <div class="step-num">5</div>
+                <h3>质量血缘</h3>
+                <p>同步输出检查 SQL 和字段来源清单。</p>
+              </div>
+            </div>
+
+            <div class="combo">
+              <div class="formula">
+                <div class="label">核心组合模板</div>
+                <div class="code">常规行为 A → 特殊行为 B<br />within N seconds</div>
+                <div class="small">把“做了什么”推进到“可能为什么”，让行为特征更接近用户真实意图。</div>
+              </div>
+              <div class="examples">
+                <div class="example"><div><strong>点击内容 → 10 秒退出</strong><br /><span>内容不匹配或体验阻塞</span></div><div class="pill">负反馈</div></div>
+                <div class="example"><div><strong>支付页 → 30 秒退出</strong><br /><span>价格、支付或信任摩擦</span></div><div class="pill">高价值</div></div>
+                <div class="example"><div><strong>长停留 → 未提交</strong><br /><span>犹豫、理解成本或卡顿</span></div><div class="pill">犹豫</div></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="panel section right-panel">
+            <div>
+              <div class="section-title"><span class="dot teal"></span>关键技术</div>
+              <div class="tech-list">
+                <div class="tech">
+                  <h3>配置驱动</h3>
+                  <p>新增行为只改 registry / spec，不改生成器主逻辑。</p>
+                </div>
+                <div class="tech">
+                  <h3>防标签泄漏</h3>
+                  <p>窗口统一为 [feature_time - window, feature_time)。</p>
+                </div>
+                <div class="tech">
+                  <h3>日级 + 小时级</h3>
+                  <p>日级沉淀稳定特征，小时级捕捉退出、后台、支付中断。</p>
+                </div>
+                <div class="tech">
+                  <h3>质量闭环</h3>
+                  <p>自动检查行数、实体数、空值、零值和均值。</p>
+                </div>
+              </div>
+            </div>
+            <div class="output">
+              <h3>默认产物</h3>
+              <div class="output-row"><b>DDL</b><span>目标特征表结构</span></div>
+              <div class="output-row"><b>Feature SQL</b><span>日级 / 小时级产出 SQL</span></div>
+              <div class="output-row"><b>Quality SQL</b><span>质量检查 SQL</span></div>
+              <div class="output-row"><b>Lineage JSON</b><span>字段、来源、窗口和版本血缘</span></div>
+            </div>
+          </aside>
+        </section>
+      </section>
+      <footer class="footer">
+        <span>Behavior Feature Automation</span>
+        <span>Event Registry · Feature Spec · SQL Compiler · Quality Lineage</span>
+      </footer>
+    </main>
+  </body>
+</html>

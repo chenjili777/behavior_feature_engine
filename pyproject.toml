@@ -1,0 +1,30 @@
+[project]
+name = "behavior-feature-automation"
+version = "0.1.0"
+description = "Automated behavior tracking feature SQL compiler."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Behavior Feature Automation Contributors" }
+]
+keywords = ["behavior", "feature-engineering", "sql", "tracking", "automation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+behavior-feature-automation = "behavior_feature_engine.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["behavior_feature_engine*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,14 @@
+Deck source notes
+
+All content is derived from local project artifacts created for the automated behavior tracking feature module.
+No external web sources or external image assets were used.
+
+Local sources:
+- README.md
+- configs/event_registry.json
+- configs/feature_spec.json
+- behavior_feature_engine/sql_compiler.py
+- scripts/compile_features.sh
+- docs/连续自动化运行方案.md
+- docs/特征质量与防泄漏.md
+- build/sql/behavior_features_lineage_daily_20260810.json

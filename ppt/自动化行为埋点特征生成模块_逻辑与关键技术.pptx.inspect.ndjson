@@ -1,0 +1,57 @@
+{"kind":"deck","id":"pr/xrvjw9","name":"Deck"}
+{"kind":"layout","layoutId":"7199728f-7383-47b7-8401-97a3e654f3b4","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"12c720e9-e782-480e-8d27-3a9e504d48a2","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/kyclmt","slide":1,"title":"把事件流","textShapes":3}
+{"kind":"textbox","id":"sh/kfuh8j65","slide":1,"name":"Title-3-1","text":"把事件流\n连续转成\n可复现特征","textPreview":"把事件流 | 连续转成 | 可复现特征","textChars":15,"textLines":3,"bbox":[41.33,270.86,992,380.5]}
+{"kind":"textbox","id":"sh/zelgze5k","slide":1,"name":"Subtitle-4-2","text":"自动化行为埋点特征生成","textPreview":"自动化行为埋点特征生成","textChars":11,"textLines":1,"bbox":[41.33,41.18,646.49,68.15]}
+{"kind":"textbox","id":"sh/ydcz69oz","slide":1,"name":"Subtitle-4-3","text":"逻辑与关键技术","textPreview":"逻辑与关键技术","textChars":7,"textLines":1,"bbox":[828,41.18,410.67,68.15]}
+{"kind":"notes","id":"nt/kyclmt","slide":1,"text":"[Sources]\n- 本页概念基于本地模块 README、事件注册表和特征模板设计。\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/README.md"}
+{"kind":"slide","id":"sl/tghb4l","slide":2,"title":"2","textShapes":6}
+{"kind":"textbox","id":"sh/retcjq54","slide":2,"name":"Slide-Number-Placeholder-1-2","text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[1184.17,659.17,54.5,25.33]}
+{"kind":"textbox","id":"sh/sf2tcv6p","slide":2,"name":"Title-2-3","text":"框架把埋点治理、模板和产出解耦","textPreview":"框架把埋点治理、模板和产出解耦","textChars":15,"textLines":1,"bbox":[41.33,36.12,1197.33,109.97]}
+{"kind":"textbox","id":"sh/tgbul0na","slide":2,"name":"Content-Placeholder-9-4","text":"事件注册\n\n常规与特殊分层；别名、语义组、口径可维护。","textPreview":"事件注册 |  | 常规与特殊分层；别名、语义组、口径可维护。","textChars":27,"textLines":3,"bbox":[41.33,213.33,581.33,172.5]}
+{"kind":"textbox","id":"sh/ip0b61o7","slide":2,"name":"Content-Placeholder-10-5","text":"特征模板\n\n用 count、recency、rate 等模板批量生成字段。","textPreview":"特征模板 |  | 用 count、recency、rate 等模板批量生成字段。","textChars":37,"textLines":3,"bbox":[656.86,213.33,581.33,172.5]}
+{"kind":"textbox","id":"sh/jq9cf65s","slide":2,"name":"Content-Placeholder-9-6","text":"SQL 编译\n\n按 run_date / run_hour 编译日级与小时级 SQL。","textPreview":"SQL 编译 |  | 按 run_date / run_hour 编译日级与小时级 SQL。","textChars":43,"textLines":3,"bbox":[41.33,421.73,581.33,172.51]}
+{"kind":"textbox","id":"sh/4r2t8b6d","slide":2,"name":"Content-Placeholder-10-7","text":"质量血缘\n\n同步输出校验 SQL 和字段来源清单。","textPreview":"质量血缘 |  | 同步输出校验 SQL 和字段来源清单。","textChars":25,"textLines":3,"bbox":[656.86,421.73,581.33,172.51]}
+{"kind":"notes","id":"nt/tghb4l","slide":2,"text":"[Sources]\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/configs/event_registry.json\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/configs/feature_spec.json\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/behavior_feature_engine/sql_compiler.py"}
+{"kind":"slide","id":"sl/01zlwq","slide":3,"title":"3","textShapes":9}
+{"kind":"shape","id":"sh/lkvy1oji","slide":3,"name":"Rounded-Rectangle-5-1","bbox":[41.33,317.33,374.67,312]}
+{"kind":"shape","id":"sh/yhkfq9k7","slide":3,"name":"Rounded-Rectangle-6-2","bbox":[452.67,317.33,374.67,312]}
+{"kind":"shape","id":"sh/zidgze1c","slide":3,"name":"Rounded-Rectangle-7-3","bbox":[864.28,317.33,374.67,312]}
+{"kind":"textbox","id":"sh/87mxwj29","slide":3,"name":"Slide-Number-Placeholder-1-4","text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[1184.18,659.24,54.48,25.33]}
+{"kind":"textbox","id":"sh/98vy5oju","slide":3,"name":"Title-2-5","text":"特殊行为让特征更接近真实意图","textPreview":"特殊行为让特征更接近真实意图","textChars":14,"textLines":1,"bbox":[41.33,36.12,1197.33,109.97]}
+{"kind":"textbox","id":"sh/ml4futk3","slide":3,"name":"Content-Placeholder-9-6","text":"语义信号\n意图 / 摩擦 / 沉浸\n犹豫 / 流失","textPreview":"语义信号 | 意图 / 摩擦 / 沉浸 | 犹豫 / 流失","textChars":25,"textLines":3,"bbox":[73.74,514.5,309.67,86]}
+{"kind":"textbox","id":"sh/76dg3e1o","slide":3,"name":"Content-Placeholder-10-7","text":"默认字段\n覆盖日级与小时级窗口","textPreview":"默认字段 | 覆盖日级与小时级窗口","textChars":15,"textLines":2,"bbox":[896.78,514.5,309.67,86]}
+{"kind":"textbox","id":"sh/wb6x0325","slide":3,"name":"Content-Placeholder-11-8","text":"组合模板\n常规行为 × 特殊行为","textPreview":"组合模板 | 常规行为 × 特殊行为","textChars":16,"textLines":2,"bbox":[485.17,514.5,309.67,86]}
+{"kind":"textbox","id":"sh/hcfy98jq","slide":3,"name":"Content-Placeholder-9-9","text":"5类","textPreview":"5类","textChars":2,"textLines":1,"bbox":[73.74,360,308.67,142.71]}
+{"kind":"textbox","id":"sh/dsridsr6","slide":3,"name":"Content-Placeholder-9-10","text":"8个","textPreview":"8个","textChars":2,"textLines":1,"bbox":[484.3,360,308.67,142.71]}
+{"kind":"textbox","id":"sh/srihkna1","slide":3,"name":"Content-Placeholder-9-11","text":"360个","textPreview":"360个","textChars":4,"textLines":1,"bbox":[898.94,360,308.67,142.71]}
+{"kind":"textbox","id":"sh/r690bi9g","slide":3,"name":"Content-Placeholder-15-12","text":"单点特殊行为不直接等于因果，组合计算才有解释力。\n 比如点击后退出、支付页退出、长停留未提交，能把“做了什么”推进到“可能为什么”。","textPreview":"单点特殊行为不直接等于因果，组合计算才有解释力。 |  比如点击后退出、支付页退出、长停留未提交，能把“做了什么”推进到“可能为什么”。","textChars":66,"textLines":2,"bbox":[41.33,119.51,1197.33,167.92]}
+{"kind":"notes","id":"nt/01zlwq","slide":3,"text":"[Sources]\n- 5 类语义信号来自 event_registry.json 的 semantic_groups。\n- 8 个组合模板来自 feature_spec.json 的 combined_features。\n- 360 个默认字段来自本地编译产物 behavior_features_lineage_daily_20260810.json。"}
+{"kind":"slide","id":"sl/tx6630","slide":4,"title":"4","textShapes":8}
+{"kind":"textbox","id":"sh/zy1sve1k","slide":4,"name":"Slide-Number-Placeholder-3-2","text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[1184.18,659.24,54.48,25.33]}
+{"kind":"textbox","id":"sh/0zat4ji5","slide":4,"name":"Title-10-3","text":"连续链路围绕 feature_time 防泄漏运行","textPreview":"连续链路围绕 feature_time 防泄漏运行","textChars":25,"textLines":1,"bbox":[41.33,36.12,1197.33,109.97]}
+{"kind":"shape","id":"sh/l0juxojq","slide":4,"name":"Google-Shape-2259-p159-4","bbox":[35.46,354.2,1285.61,0.03]}
+{"kind":"shape","id":"sh/q98by903","slide":4,"name":"Google-Shape-2260-p159-5","bbox":[35.46,348.58,11.24,11.24]}
+{"kind":"shape","id":"sh/buhsre1o","slide":4,"name":"Google-Shape-2261-p159-6","bbox":[446.38,348.58,11.24,11.24]}
+{"kind":"shape","id":"sh/cvqt0ji9","slide":4,"name":"Google-Shape-2262-p159-7","bbox":[858.38,348.58,11.24,11.24]}
+{"kind":"textbox","id":"sh/dwjatoje","slide":4,"name":"Content-Placeholder-15-8","text":"统一事件","textPreview":"统一事件","textChars":4,"textLines":1,"bbox":[41.33,298.51,169.33,27.55]}
+{"kind":"textbox","id":"sh/a5cbad07","slide":4,"name":"Content-Placeholder-15-9","text":"模板编译","textPreview":"模板编译","textChars":4,"textLines":1,"bbox":[450.83,298.51,169.33,27.55]}
+{"kind":"textbox","id":"sh/vqlc3yhs","slide":4,"name":"Content-Placeholder-15-10","text":"校验归档","textPreview":"校验归档","textChars":4,"textLines":1,"bbox":[863.33,298.51,169.33,27.55]}
+{"kind":"textbox","id":"sh/jaxcb6l0","slide":4,"name":"Text-Placeholder-16-11","text":"日级 + 小时级\n\n沉淀 1d / 7d / 30d，小时级追踪高价值信号。","textPreview":"日级 + 小时级 |  | 沉淀 1d / 7d / 30d，小时级追踪高价值信号。","textChars":38,"textLines":3,"bbox":[453.24,401.33,331.35,166.54]}
+{"kind":"textbox","id":"sh/y9ov21kf","slide":4,"name":"Text-Placeholder-16-12","text":"明细 + 时长表\n\n过滤系统噪声，按用户、时间、session 标准化。","textPreview":"明细 + 时长表 |  | 过滤系统噪声，按用户、时间、session 标准化。","textChars":36,"textLines":3,"bbox":[41.98,401.33,331.35,166.54]}
+{"kind":"textbox","id":"sh/lczudw3q","slide":4,"name":"Text-Placeholder-16-13","text":"SQL + 血缘\n\n调度器只需传入日期和小时，产物可回放。","textPreview":"SQL + 血缘 |  | 调度器只需传入日期和小时，产物可回放。","textChars":29,"textLines":3,"bbox":[858.57,401.33,331.35,166.54]}
+{"kind":"notes","id":"nt/tx6630","slide":4,"text":"[Sources]\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/behavior_feature_engine/sql_compiler.py\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/scripts/compile_features.sh\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/docs/连续自动化运行方案.md"}
+{"kind":"slide","id":"sl/2kcxx6","slide":5,"title":"5","textShapes":7}
+{"kind":"textbox","id":"sh/k32lwfmt","slide":5,"name":"Google-Shape-532-p58-2","text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1184.18,659.24,54.48,25.33]}
+{"kind":"textbox","id":"sh/j2tkna58","slide":5,"name":"Google-Shape-533-p58-3","text":"关键技术让自动化可控","textPreview":"关键技术让自动化可控","textChars":10,"textLines":1,"bbox":[41.33,36.12,1197.33,109.97]}
+{"kind":"shape","id":"sh/i1k3u54n","slide":5,"name":"Rounded-Rectangle-6-4","bbox":[657.68,248.8,580.99,172]}
+{"kind":"textbox","id":"sh/tsvmtkna","slide":5,"name":"Content-Placeholder-10-5","text":"窗口一致\n\n所有特征使用 [feature_time-window, feature_time)。","textPreview":"窗口一致 |  | 所有特征使用 [feature_time-window, feature_time)。","textChars":49,"textLines":3,"bbox":[688.89,279.77,523.56,110.07]}
+{"kind":"shape","id":"sh/srml0fmp","slide":5,"name":"Rounded-Rectangle-8-6","bbox":[42.94,248.8,580.99,172]}
+{"kind":"textbox","id":"sh/rqd4ra54","slide":5,"name":"Content-Placeholder-10-7","text":"配置驱动\n\n新增行为只改 registry/spec，不改主逻辑。","textPreview":"配置驱动 |  | 新增行为只改 registry/spec，不改主逻辑。","textChars":33,"textLines":3,"bbox":[74.15,279.77,523.56,110.07]}
+{"kind":"shape","id":"sh/6p43yp4j","slide":5,"name":"Rounded-Rectangle-1-8","bbox":[657.68,458.8,580.99,172]}
+{"kind":"textbox","id":"sh/9wr2h0n6","slide":5,"name":"Content-Placeholder-10-9","text":"质量闭环\n\n空值、零值、均值、实体数自动检查。","textPreview":"质量闭环 |  | 空值、零值、均值、实体数自动检查。","textChars":23,"textLines":3,"bbox":[688.89,489.77,523.56,110.07]}
+{"kind":"shape","id":"sh/8vilov6l","slide":5,"name":"Rounded-Rectangle-3-10","bbox":[42.94,458.8,580.99,172]}
+{"kind":"textbox","id":"sh/2d0n6l4r","slide":5,"name":"Content-Placeholder-10-11","text":"组合事件\n\n支持 A 后 N 秒内发生 B，或 A 后未发生 B。","textPreview":"组合事件 |  | 支持 A 后 N 秒内发生 B，或 A 后未发生 B。","textChars":33,"textLines":3,"bbox":[74.15,489.77,523.56,110.07]}
+{"kind":"textbox","id":"sh/ne94zqlc","slide":5,"name":"Content-Placeholder-15-12","text":"技术重点不是堆字段，而是让定义、时间边界、SQL 产出和质量校验都可复用、可审计、可回放。\n","textPreview":"技术重点不是堆字段，而是让定义、时间边界、SQL 产出和质量校验都可复用、可审计、可回放。 |","textChars":46,"textLines":2,"bbox":[42.09,111.02,1197.33,106.27]}
+{"kind":"notes","id":"nt/2kcxx6","slide":5,"text":"[Sources]\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/configs/feature_spec.json\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/behavior_feature_engine/sql_compiler.py\n- /Users/mytool/tim的文稿/AI数据/自动化行为埋点特征生成模块/docs/特征质量与防泄漏.md"}

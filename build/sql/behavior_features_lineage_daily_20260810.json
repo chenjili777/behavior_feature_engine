@@ -1,0 +1,2175 @@
+{
+  "run_date": "20260810",
+  "grain": "daily",
+  "run_hour": null,
+  "feature_end": "2026-08-11 00:00:00",
+  "output_table": "dws.dws_loan_gio_cust_behavior_feature_auto_pdi",
+  "source_tables": {
+    "canonical_events": "dwd.dwd_custom_event_detail",
+    "page_duration_hourly": "dws.dws_loan_gio_cust_event_mid_page_duration_h",
+    "daily_wide": "dwb.dwb_loan_gio_cust_event_pdi"
+  },
+  "feature_count": 360,
+  "features": [
+    {
+      "name": "bf_user_app_login_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_app_login_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "bf_user_page_view_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_page_code_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_page_code_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_page_code_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_page_view_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "bf_user_content_click_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_content_id_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_content_id_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_content_id_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_content_click_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "bf_user_resource_exposure_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_exposure_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_exposure_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_exposure_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_exposure_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_exposure_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "bf_user_resource_click_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_resource_click_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "bf_user_search_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_search_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "搜索行为。"
+    },
+    {
+      "name": "bf_user_form_submit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_form_submit_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "bf_user_loan_apply_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_loan_apply_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_view_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_payment_page_view_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "bf_user_order_submit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_order_submit_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "bf_user_payment_success_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_payment_success_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "bf_user_coupon_view_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_view_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "bf_user_coupon_click_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_coupon_click_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "优惠券点击。"
+    },
+    {
+      "name": "bf_user_screenshot_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_screenshot_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "bf_user_exit_signal_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_exit_signal_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_friction_signal_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_engagement_signal_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_hesitation_signal_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "bf_user_page_back_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_page_back_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面后退。"
+    },
+    {
+      "name": "bf_user_app_background_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_app_background_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "bf_user_page_scroll_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_max_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_avg_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_max_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_avg_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_max_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_page_scroll_scroll_depth_avg_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "bf_user_long_stay_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_avg_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_max_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_avg_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_max_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_avg_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_long_stay_duration_sec_max_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_sum_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_max_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_sum_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_max_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_sum_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_idle_timeout_idle_duration_sec_max_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_cnt_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_active_days_1d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_recency_hours_1d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_cnt_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_active_days_7d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_recency_hours_7d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_cnt_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_active_days_30d",
+      "type": "bigint",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_payment_interrupt_recency_hours_30d",
+      "type": "double",
+      "source_alias": "e",
+      "description": "支付或还款中断。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_rate_1d",
+      "type": "double",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_rate_7d",
+      "type": "double",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_content_click_then_exit_rate_30d",
+      "type": "double",
+      "source_alias": "c1",
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_rate_1d",
+      "type": "double",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_rate_7d",
+      "type": "double",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_page_view_then_back_rate_30d",
+      "type": "double",
+      "source_alias": "c2",
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_rate_1d",
+      "type": "double",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_rate_7d",
+      "type": "double",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_product_view_then_background_rate_30d",
+      "type": "double",
+      "source_alias": "c3",
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_rate_1d",
+      "type": "double",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_rate_7d",
+      "type": "double",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_payment_view_then_exit_rate_30d",
+      "type": "double",
+      "source_alias": "c4",
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_rate_1d",
+      "type": "double",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_rate_7d",
+      "type": "double",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_search_click_then_quick_back_rate_30d",
+      "type": "double",
+      "source_alias": "c5",
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_rate_1d",
+      "type": "double",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_rate_7d",
+      "type": "double",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_confirmloan_view_then_exit_rate_30d",
+      "type": "double",
+      "source_alias": "c6",
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_rate_1d",
+      "type": "double",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_rate_7d",
+      "type": "double",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_coupon_view_then_screenshot_rate_30d",
+      "type": "double",
+      "source_alias": "c7",
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_cnt_1d",
+      "type": "bigint",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_rate_1d",
+      "type": "double",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_cnt_7d",
+      "type": "bigint",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_rate_7d",
+      "type": "double",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_cnt_30d",
+      "type": "bigint",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_long_stay_without_submit_rate_30d",
+      "type": "double",
+      "source_alias": "c8",
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    },
+    {
+      "name": "bf_user_app_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_app_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "bf_user_home_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_home_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_confirmloan_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_cashier_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_repaying_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_quota_center_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_duration_sum_sec_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_session_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_operate_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_quit_cnt_1d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_duration_sum_sec_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_session_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_operate_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_quit_cnt_7d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_duration_sum_sec_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_session_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_operate_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    },
+    {
+      "name": "bf_user_online_service_page_quit_cnt_30d",
+      "type": "double",
+      "source_alias": "p",
+      "description": "在线客服页停留、操作与退出。"
+    }
+  ]
+}

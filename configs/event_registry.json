@@ -1,0 +1,270 @@
+{
+  "version": "2026-08-11",
+  "description": "行为埋点统一事件注册表。常规行为用于描述业务动作，特殊行为用于描述意图、摩擦、沉浸、犹豫和流失信号。",
+  "entity": {
+    "name": "user",
+    "id_column": "mid",
+    "description": "当前行为宽表主要以 APP mid 为用户实体。"
+  },
+  "sources": {
+    "canonical_events": {
+      "table": "dwd.dwd_custom_event_detail",
+      "description": "GIO 明细埋点表。若线上明细表字段不同，只需要替换 columns 映射。",
+      "columns": {
+        "entity_id": "mid_reg",
+        "event_time": "time",
+        "event_name": "eventname",
+        "data_date": "data_date",
+        "session_id": "sessionid",
+        "page_code": "page",
+        "content_id": "eventvariable",
+        "item_id": "eventvariable",
+        "order_id": "eventvariable",
+        "duration_sec": "cast(null as double)",
+        "scroll_depth": "cast(null as double)",
+        "idle_duration_sec": "cast(null as double)",
+        "amount": "cast(null as double)",
+        "app_version": "clientversion",
+        "channel": "data_source"
+      },
+      "where": [
+        "date_format(cast(time as timestamp), 'yyyyMMdd') = cast(data_date as string)",
+        "data_source in ('NWD', 'ZRX')",
+        "eventname not in ('common_Request', 'common_jysp_log', 'common_Push', 'nwd_yjdlsdk_init', 'landing_performance_time')",
+        "not (eventname regexp 'appMessage|info_login')"
+      ]
+    },
+    "page_duration_hourly": {
+      "table": "dws.dws_loan_gio_cust_event_mid_page_duration_h",
+      "description": "页面时长与行为小时表，已有 app/page duration、operatecnt、sessioncntd、quitcnt。",
+      "columns": {
+        "entity_id": "mid",
+        "data_date": "data_date",
+        "login_hour": "login_hour"
+      }
+    },
+    "daily_wide": {
+      "table": "dwb.dwb_loan_gio_cust_event_pdi",
+      "description": "行为数据大宽表，适合做稳定的日级宽特征或补充维度。"
+    }
+  },
+  "semantic_groups": {
+    "intent_signal": "主动保存、复用、分享类意图，如截图、复制、分享。",
+    "friction_signal": "体验阻塞或负反馈，如页面后退、支付中断、权限拒绝。",
+    "engagement_signal": "沉浸和兴趣信号，如深滑动、长停留、反复访问。",
+    "hesitation_signal": "犹豫或决策困难，如长时间未操作、前后台反复切换。",
+    "exit_signal": "离开、流失和中断信号，如退出 APP、清后台、疑似卸载。"
+  },
+  "normal_events": [
+    {
+      "name": "app_login",
+      "aliases": ["APP_Android_open", "APP_iOS_open", "app_open", "*login*"],
+      "business_meaning": "打开 APP 或登录。",
+      "category": "lifecycle"
+    },
+    {
+      "name": "page_view",
+      "aliases": ["*_page", "*_page_exp", "*_expo", "*_exp"],
+      "business_meaning": "进入页面或页面曝光。",
+      "category": "navigation"
+    },
+    {
+      "name": "content_click",
+      "aliases": ["*_ck", "*_clck", "*_click", "*_but", "*_button"],
+      "business_meaning": "用户主动点击。",
+      "category": "interaction"
+    },
+    {
+      "name": "resource_exposure",
+      "aliases": ["*resource*expo", "*resource*exp", "*banner*expo", "*card*expo", "*_expo"],
+      "business_meaning": "资源位、卡片、banner 曝光。",
+      "category": "resource"
+    },
+    {
+      "name": "resource_click",
+      "aliases": ["*resource*ck", "*resource*click", "*banner*ck", "*card*click", "*_clck"],
+      "business_meaning": "资源位、卡片、banner 点击。",
+      "category": "resource"
+    },
+    {
+      "name": "search",
+      "aliases": ["search", "*search*"],
+      "business_meaning": "搜索行为。",
+      "category": "interaction"
+    },
+    {
+      "name": "search_result_click",
+      "aliases": ["*search*click", "*search*_ck", "*result*click"],
+      "business_meaning": "搜索结果点击。",
+      "category": "interaction"
+    },
+    {
+      "name": "form_submit",
+      "aliases": ["*_submit", "*_sub", "*_conf_but", "*confirm*click"],
+      "business_meaning": "表单、资料、协议或页面提交。",
+      "category": "conversion"
+    },
+    {
+      "name": "loan_apply",
+      "aliases": ["apply_start_prs", "home_jxdk_apply", "*apply*click", "*apply*ck"],
+      "business_meaning": "申请额度或借款申请。",
+      "category": "loan"
+    },
+    {
+      "name": "product_detail_view",
+      "aliases": ["*detail*_page", "*loanDetail*", "loan_*", "myschedule_page"],
+      "business_meaning": "详情页查看，可对应内容、产品、借据详情。",
+      "category": "navigation"
+    },
+    {
+      "name": "confirmloan_page_view",
+      "aliases": ["*confirmLoan*", "*confirmloan*", "jrloan_12", "creditReading"],
+      "business_meaning": "进入确认借款页。",
+      "category": "loan"
+    },
+    {
+      "name": "payment_page_view",
+      "aliases": ["*cashier*", "*payMode*", "colse_page", "colse_advance_page"],
+      "business_meaning": "进入收银台或支付页面。",
+      "category": "payment"
+    },
+    {
+      "name": "order_submit",
+      "aliases": ["*loan*submit*", "*pay_now", "jrrepayment_affirm", "*confirmBottom_click"],
+      "business_meaning": "订单、借款、还款或支付确认提交。",
+      "category": "conversion"
+    },
+    {
+      "name": "payment_success",
+      "aliases": ["*paysuccess*", "*pay_success*", "wx_paysuccess_page", "paysuccess_page"],
+      "business_meaning": "支付成功埋点，需和业务系统成功区分。",
+      "category": "payment"
+    },
+    {
+      "name": "coupon_view",
+      "aliases": ["*coupon*expo", "*coupon*exp", "*coupon*page", "*coupon*view"],
+      "business_meaning": "优惠券相关曝光或查看。",
+      "category": "coupon"
+    },
+    {
+      "name": "coupon_click",
+      "aliases": ["*coupon*ck", "*coupon*click", "advance_coupon_btn"],
+      "business_meaning": "优惠券相关点击。",
+      "category": "coupon"
+    }
+  ],
+  "special_events": [
+    {
+      "name": "screenshot",
+      "aliases": ["common_screenshot", "screen_shot", "screenshot", "*screenshot*"],
+      "semantic_group": "intent_signal",
+      "polarity": "positive",
+      "business_meaning": "用户截图，通常代表保存、对比、咨询或风险留痕。"
+    },
+    {
+      "name": "app_background",
+      "aliases": ["common_appActivityStatus", "app_background", "app_to_background"],
+      "semantic_group": "hesitation_signal",
+      "polarity": "neutral",
+      "business_meaning": "APP 切到后台。若能拿到状态字段，建议再区分 foreground/background。"
+    },
+    {
+      "name": "app_foreground",
+      "aliases": ["app_foreground", "app_to_foreground"],
+      "semantic_group": "engagement_signal",
+      "polarity": "positive",
+      "business_meaning": "APP 从后台返回前台。"
+    },
+    {
+      "name": "app_exit",
+      "aliases": ["common_appActivityStatus", "app_exit", "app_close", "app_leave", "app_quit"],
+      "semantic_group": "exit_signal",
+      "polarity": "negative",
+      "business_meaning": "用户退出 APP 或离开当前 APP 使用过程。"
+    },
+    {
+      "name": "app_clear_background",
+      "aliases": ["app_killed", "app_clear_background", "clear_background"],
+      "semantic_group": "exit_signal",
+      "polarity": "negative",
+      "business_meaning": "退 APP 并清理后台，流失或强负反馈风险更高。"
+    },
+    {
+      "name": "app_uninstall_suspected",
+      "aliases": ["app_uninstall_suspected", "push_token_invalid", "uninstall_callback"],
+      "semantic_group": "exit_signal",
+      "polarity": "negative",
+      "business_meaning": "疑似卸载。客户端通常不能稳定实时上报，建议由推送 token 失效、渠道回调或长时间未活跃推断。"
+    },
+    {
+      "name": "page_back",
+      "aliases": ["*_back", "*back*_ck", "*back*_click", "advance_back_clck"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "页面后退，常用于快速跳出、内容不匹配或流程阻塞判断。"
+    },
+    {
+      "name": "quick_back",
+      "aliases": ["quick_back", "*quick*back*"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "进入页面后快速后退，通常由上游会话加工得到。"
+    },
+    {
+      "name": "page_scroll",
+      "aliases": ["page_scroll", "*scroll*"],
+      "semantic_group": "engagement_signal",
+      "polarity": "positive",
+      "business_meaning": "页面滑动。"
+    },
+    {
+      "name": "deep_scroll",
+      "aliases": ["deep_scroll", "*deep*scroll*"],
+      "semantic_group": "engagement_signal",
+      "polarity": "positive",
+      "business_meaning": "深度滑动，代表较强浏览兴趣。"
+    },
+    {
+      "name": "long_stay",
+      "aliases": ["long_stay", "long_duration", "*long*stay*"],
+      "semantic_group": "engagement_signal",
+      "polarity": "positive",
+      "business_meaning": "长时间停留。可由页面时长表或上游事件流派生。"
+    },
+    {
+      "name": "idle_timeout",
+      "aliases": ["idle_timeout", "no_operation_timeout", "*idle*"],
+      "semantic_group": "hesitation_signal",
+      "polarity": "neutral",
+      "business_meaning": "长时间未操作，可能代表犹豫、离开、卡顿或被其他事务打断。"
+    },
+    {
+      "name": "frequent_click",
+      "aliases": ["frequent_click", "rage_click", "*rage*click*"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "短时间异常频繁点击，常用于识别页面卡顿或操作失败。"
+    },
+    {
+      "name": "permission_reject",
+      "aliases": ["*permission*reject*", "*auth*reject*", "*deny*"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "权限拒绝，如相机、通讯录、定位等。"
+    },
+    {
+      "name": "network_interrupt",
+      "aliases": ["*network*error*", "*net*interrupt*", "common_Error"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "网络中断或系统错误。"
+    },
+    {
+      "name": "payment_interrupt",
+      "aliases": ["*pay_error*", "*payfail*", "*payment*interrupt*", "pay_error_page"],
+      "semantic_group": "friction_signal",
+      "polarity": "negative",
+      "business_meaning": "支付或还款流程中断。"
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "version": "2026-08-11",
+  "description": "自动化行为埋点特征模板。支持常规行为、特殊行为、常规 x 特殊组合行为，以及页面时长小时表特征。",
+  "output": {
+    "feature_table": "dws.dws_loan_gio_cust_behavior_feature_auto_pdi",
+    "entity_column": "mid",
+    "partition_column": "data_date"
+  },
+  "windows": [
+    {
+      "name": "1d",
+      "days": 1
+    },
+    {
+      "name": "7d",
+      "days": 7
+    },
+    {
+      "name": "30d",
+      "days": 30
+    }
+  ],
+  "normal_features": [
+    {
+      "name": "app_login",
+      "event": "app_login",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "APP 打开或登录活跃。"
+    },
+    {
+      "name": "page_view",
+      "event": "page_view",
+      "aggregations": ["count", "active_days", "distinct:page_code", "recency_hours"],
+      "description": "页面曝光、页面进入和浏览广度。"
+    },
+    {
+      "name": "content_click",
+      "event": "content_click",
+      "aggregations": ["count", "active_days", "distinct:content_id", "recency_hours"],
+      "description": "主动点击行为。"
+    },
+    {
+      "name": "resource_exposure",
+      "event": "resource_exposure",
+      "aggregations": ["count", "active_days"],
+      "description": "资源位曝光频次。"
+    },
+    {
+      "name": "resource_click",
+      "event": "resource_click",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "资源位点击频次。"
+    },
+    {
+      "name": "search",
+      "event": "search",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "搜索行为。"
+    },
+    {
+      "name": "form_submit",
+      "event": "form_submit",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "表单、认证、协议或资料提交。"
+    },
+    {
+      "name": "loan_apply",
+      "event": "loan_apply",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "申请额度或借款申请。"
+    },
+    {
+      "name": "confirmloan_page_view",
+      "event": "confirmloan_page_view",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "确认借款页进入。"
+    },
+    {
+      "name": "payment_page_view",
+      "event": "payment_page_view",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "收银台或支付页面进入。"
+    },
+    {
+      "name": "order_submit",
+      "event": "order_submit",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "订单、借款、还款或支付确认提交。"
+    },
+    {
+      "name": "payment_success",
+      "event": "payment_success",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "支付成功埋点。"
+    },
+    {
+      "name": "coupon_view",
+      "event": "coupon_view",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "优惠券曝光或查看。"
+    },
+    {
+      "name": "coupon_click",
+      "event": "coupon_click",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "优惠券点击。"
+    }
+  ],
+  "special_features": [
+    {
+      "name": "screenshot",
+      "event": "screenshot",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "截图强意图特征。"
+    },
+    {
+      "name": "exit_signal",
+      "semantic_group": "exit_signal",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "退出、清后台、疑似卸载等流失风险信号。"
+    },
+    {
+      "name": "friction_signal",
+      "semantic_group": "friction_signal",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "后退、失败、中断、权限拒绝等负向体验信号。"
+    },
+    {
+      "name": "engagement_signal",
+      "semantic_group": "engagement_signal",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "深滑动、长停留、回到前台等兴趣信号。"
+    },
+    {
+      "name": "hesitation_signal",
+      "semantic_group": "hesitation_signal",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "前后台切换、长时间未操作等犹豫信号。"
+    },
+    {
+      "name": "page_back",
+      "event": "page_back",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "页面后退。"
+    },
+    {
+      "name": "app_background",
+      "event": "app_background",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "APP 切后台。"
+    },
+    {
+      "name": "page_scroll",
+      "event": "page_scroll",
+      "aggregations": ["count", "max:scroll_depth", "avg:scroll_depth"],
+      "description": "页面滑动强度。"
+    },
+    {
+      "name": "long_stay",
+      "event": "long_stay",
+      "aggregations": ["count", "avg:duration_sec", "max:duration_sec"],
+      "description": "长时间停留事件流特征。"
+    },
+    {
+      "name": "idle_timeout",
+      "event": "idle_timeout",
+      "aggregations": ["count", "sum:idle_duration_sec", "max:idle_duration_sec"],
+      "description": "长时间未操作事件流特征。"
+    },
+    {
+      "name": "payment_interrupt",
+      "event": "payment_interrupt",
+      "aggregations": ["count", "active_days", "recency_hours"],
+      "description": "支付或还款中断。"
+    }
+  ],
+  "combined_features": [
+    {
+      "name": "content_click_then_exit",
+      "first_event": "content_click",
+      "second_event": "app_exit",
+      "within_seconds": 10,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "点击内容后 10 秒内退出，可能代表内容不满意或页面不符合预期。"
+    },
+    {
+      "name": "page_view_then_back",
+      "first_event": "page_view",
+      "second_event": "page_back",
+      "within_seconds": 5,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "进入页面后 5 秒内后退，快速跳出负反馈。"
+    },
+    {
+      "name": "product_view_then_background",
+      "first_event": "product_detail_view",
+      "second_event": "app_background",
+      "within_seconds": 15,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "查看详情后切后台，可能是犹豫、比价、咨询或被打断。"
+    },
+    {
+      "name": "payment_view_then_exit",
+      "first_event": "payment_page_view",
+      "second_event": "app_exit",
+      "within_seconds": 30,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "进入支付页后退出，通常是高价值负向信号。"
+    },
+    {
+      "name": "search_click_then_quick_back",
+      "first_event": "search_result_click",
+      "second_event": "page_back",
+      "within_seconds": 5,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "搜索结果点击后快速后退，可能表示搜索结果不匹配。"
+    },
+    {
+      "name": "confirmloan_view_then_exit",
+      "first_event": "confirmloan_page_view",
+      "second_event": "app_exit",
+      "within_seconds": 20,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "确认借款页进入后退出，可能与价格、额度、期限、协议或绑卡阻塞相关。"
+    },
+    {
+      "name": "coupon_view_then_screenshot",
+      "first_event": "coupon_view",
+      "second_event": "screenshot",
+      "within_seconds": 60,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "查看优惠券后截图，可能代表保存、咨询或对比。"
+    },
+    {
+      "name": "long_stay_without_submit",
+      "first_event": "long_stay",
+      "without_event": "form_submit",
+      "within_seconds": 60,
+      "same_session": true,
+      "aggregations": ["count", "rate"],
+      "description": "长停留后 60 秒内未提交，代表犹豫或理解成本高。"
+    }
+  ],
+  "page_duration_features": [
+    {
+      "name": "app",
+      "metrics": [
+        {
+          "source_field": "app_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "app_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "app_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "app_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "APP 整体时长、session、操作和退出次数。"
+    },
+    {
+      "name": "home_page",
+      "metrics": [
+        {
+          "source_field": "home_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "home_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "home_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "home_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "首页行为强度与退出。"
+    },
+    {
+      "name": "confirmloan_page",
+      "metrics": [
+        {
+          "source_field": "confirmloan_page_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "confirmloan_page_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "confirmloan_page_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "confirmloan_page_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "确认借款页停留、操作与退出。"
+    },
+    {
+      "name": "cashier_page",
+      "metrics": [
+        {
+          "source_field": "cashier_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "cashier_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "cashier_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "cashier_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "收银台页停留、操作与退出。"
+    },
+    {
+      "name": "repaying_page",
+      "metrics": [
+        {
+          "source_field": "repaying_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "repaying_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "repaying_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "repaying_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "还款中页停留、操作与退出。"
+    },
+    {
+      "name": "quota_center_page",
+      "metrics": [
+        {
+          "source_field": "nedzx_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "nedzx_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "nedzx_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "nedzx_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "额度中心页停留、操作与退出。"
+    },
+    {
+      "name": "online_service_page",
+      "metrics": [
+        {
+          "source_field": "onlineservice_duration",
+          "aggregation": "sum",
+          "suffix": "duration_sum_sec"
+        },
+        {
+          "source_field": "onlineservice_sessioncntd",
+          "aggregation": "sum",
+          "suffix": "session_cnt"
+        },
+        {
+          "source_field": "onlineservice_operatecnt",
+          "aggregation": "sum",
+          "suffix": "operate_cnt"
+        },
+        {
+          "source_field": "onlineservice_quitcnt",
+          "aggregation": "sum",
+          "suffix": "quit_cnt"
+        }
+      ],
+      "description": "在线客服页停留、操作与退出。"
+    }
+  ],
+  "quality": {
+    "max_columns": 80,
+    "checks": ["row_count", "entity_null", "feature_null", "feature_zero", "feature_avg"]
+  }
+}
+
